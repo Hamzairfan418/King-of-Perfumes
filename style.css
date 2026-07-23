@@ -1,0 +1,580 @@
+/* ==========================================================================
+   King of Perfumes Australia — Coming Soon
+   Ink-navy editorial atmosphere, single-screen composition.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --ink-navy: #0B1118;
+  --charcoal: #15191D;
+  --eucalyptus: #53675E;
+  --sage: #7F9187;
+  --champagne: #CDBB9A;
+  --ivory: #F3EFE7;
+  --silver: #858B89;
+  --stone: #B9B0A4;
+
+  /* Typography */
+  --font-serif: 'Bodoni Moda', 'Times New Roman', serif;
+  --font-sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Layout */
+  --frame-inset: 26px;
+  --edge-offset: 22px;
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-in: 1s;
+  --dur-glass: 46s;
+  --dur-refraction: 24s;
+  --dur-light: 52s;
+  --dur-shadow: 41s;
+
+  --vh: 1vh;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: calc(var(--vh) * 100);
+  min-height: 100dvh;
+  background: var(--ink-navy);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--ink-navy);
+}
+
+/* ==========================================================================
+   Stage
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100%;
+  min-height: calc(var(--vh) * 100);
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: max(clamp(28px, 6vh, 64px), env(safe-area-inset-top)) max(clamp(20px, 5vw, 56px), env(safe-area-inset-right)) max(clamp(28px, 6vh, 64px), env(safe-area-inset-bottom)) max(clamp(20px, 5vw, 56px), env(safe-area-inset-left));
+}
+
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Atmosphere — base gradient
+   ========================================================================== */
+
+.bg-gradient {
+  background:
+    radial-gradient(ellipse 90% 60% at 26% 18%, rgba(83, 103, 94, 0.16), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 78% 88%, rgba(205, 187, 154, 0.09), transparent 58%),
+    linear-gradient(158deg, var(--ink-navy) 0%, var(--charcoal) 52%, #0d1115 100%);
+}
+
+/* Soft stone / travertine undertone */
+.bg-texture {
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 0.85 0 0 0 0 0.8 0 0 0 0 0.7 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 340px 340px;
+}
+
+/* Lower-left ambient shadow form */
+.bg-shadow-form {
+  top: auto;
+  right: auto;
+  bottom: -18%;
+  left: -16%;
+  width: min(58vw, 620px);
+  height: min(58vw, 620px);
+  background: radial-gradient(circle, rgba(6, 9, 12, 0.6), rgba(6, 9, 12, 0) 68%);
+  animation: shadow-pulse var(--dur-shadow) var(--ease-premium) infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Signature: abstract glass vessel form behind the brand name.
+   Two layers — a translucent structural body, and an independently
+   drifting internal refraction streak — so it reads as something with
+   real optical depth rather than a single blurred shape.
+   -------------------------------------------------------------------------- */
+
+.bg-glass {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: clamp(260px, 30vw, 440px);
+  height: clamp(400px, 46vw, 620px);
+  transform: translate(-50%, -54%);
+}
+
+.bg-glass__vessel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 44% 44% / 58% 58% 34% 34%;
+  background: linear-gradient(168deg,
+    rgba(243, 239, 231, 0.07) 0%,
+    rgba(83, 103, 94, 0.045) 45%,
+    rgba(205, 187, 154, 0.05) 100%);
+  border: 1px solid rgba(243, 239, 231, 0.07);
+  box-shadow:
+    inset 0 0 90px rgba(243, 239, 231, 0.045),
+    inset -50px -70px 120px rgba(11, 17, 24, 0.35);
+  filter: blur(2px);
+  animation: glass-drift var(--dur-glass) var(--ease-premium) infinite alternate;
+  will-change: transform;
+}
+
+.bg-glass__refraction {
+  position: absolute;
+  top: 8%;
+  left: -22%;
+  width: 72%;
+  height: 55%;
+  border-radius: 50%;
+  background: linear-gradient(120deg,
+    transparent,
+    rgba(243, 239, 231, 0.09) 45%,
+    rgba(205, 187, 154, 0.06) 62%,
+    transparent 80%);
+  filter: blur(18px);
+  transform: rotate(-8deg);
+  animation: refraction-drift var(--dur-refraction) ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Upper-right soft light reflection */
+.bg-light-reflection {
+  top: -14%;
+  right: -14%;
+  bottom: auto;
+  left: auto;
+  width: min(58vw, 640px);
+  height: min(58vw, 640px);
+  background: radial-gradient(circle, rgba(243, 239, 231, 0.1), transparent 66%);
+  animation: light-drift var(--dur-light) var(--ease-premium) infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Fine restrained grain */
+.bg-grain {
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  animation: grain-shift 1.6s steps(4) infinite;
+}
+
+.bg-vignette {
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(4, 6, 8, 0.4) 100%);
+}
+
+/* ==========================================================================
+   Frame & corner markers
+   ========================================================================== */
+
+.frame {
+  position: absolute;
+  inset: var(--frame-inset);
+  border: 1px solid rgba(205, 187, 154, 0.16);
+}
+
+.composition {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corner-marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+}
+
+.corner-marker--tl {
+  top: -22px;
+  left: -22px;
+  border-top: 1px solid rgba(205, 187, 154, 0.4);
+  border-left: 1px solid rgba(205, 187, 154, 0.4);
+}
+
+.corner-marker--br {
+  bottom: -22px;
+  right: -22px;
+  border-bottom: 1px solid rgba(205, 187, 154, 0.4);
+  border-right: 1px solid rgba(205, 187, 154, 0.4);
+}
+
+/* More generous spacing once there's ample room either side */
+@media (min-width: 1200px) {
+  .corner-marker--tl { top: -40px; left: -40px; }
+  .corner-marker--br { bottom: -40px; right: -40px; }
+}
+
+/* ==========================================================================
+   Editorial edge labels
+   ========================================================================== */
+
+.edge-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 500;
+  font-size: clamp(0.56rem, 0.75vw, 0.68rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver);
+  white-space: nowrap;
+}
+
+.edge-label__num,
+.edge-label__sep {
+  color: var(--stone);
+}
+
+.edge-label--tl {
+  top: calc(var(--frame-inset) + var(--edge-offset));
+  left: calc(var(--frame-inset) + var(--edge-offset));
+}
+
+.edge-label--tr {
+  top: calc(var(--frame-inset) + var(--edge-offset));
+  right: calc(var(--frame-inset) + var(--edge-offset));
+}
+
+.edge-label--bl {
+  bottom: calc(var(--frame-inset) + var(--edge-offset));
+  left: calc(var(--frame-inset) + var(--edge-offset));
+}
+
+.edge-label--br {
+  bottom: calc(var(--frame-inset) + var(--edge-offset));
+  right: calc(var(--frame-inset) + var(--edge-offset));
+}
+
+/* ==========================================================================
+   Vertical reference scale
+   ========================================================================== */
+
+.scale {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--frame-inset) + 30px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 26px;
+}
+
+.scale__tick {
+  width: 9px;
+  height: 1px;
+  background: var(--silver);
+  opacity: 0.55;
+}
+
+.scale__tick--mid {
+  width: 15px;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Content
+   ========================================================================== */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: min(90vw, 760px);
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(0.6rem, 1vw, 0.76rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  opacity: 0;
+  animation: reveal var(--dur-in) var(--ease-premium) 0.15s forwards;
+}
+
+.eyebrow__sep {
+  color: var(--sage);
+  margin: 0 0.1em;
+}
+
+.brand {
+  margin: clamp(0.9rem, 2.4vh, 1.6rem) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  animation: reveal var(--dur-in) var(--ease-premium) 0.38s forwards;
+}
+
+.brand__main {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.7rem, 8.6vw, 7.4rem);
+  line-height: 1.02;
+  letter-spacing: 0.004em;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.brand__sub {
+  display: block;
+  margin-top: 0.62em;
+  padding-left: 0.55em; /* optical centering against the wide tracking */
+  font-weight: 400;
+  font-size: clamp(0.9rem, 2.2vw, 1.5rem);
+  letter-spacing: 0.52em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.status {
+  margin: clamp(1.5rem, 4vh, 2.4rem) 0 0;
+  font-weight: 500;
+  font-size: clamp(0.68rem, 1.05vw, 0.84rem);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--sage);
+  opacity: 0;
+  animation: reveal var(--dur-in) var(--ease-premium) 0.62s forwards;
+}
+
+.tagline {
+  margin: 0.85em 0 0;
+  max-width: 34ch;
+  font-weight: 300;
+  font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+  line-height: 1.6;
+  color: var(--stone);
+  opacity: 0;
+  animation: reveal var(--dur-in) var(--ease-premium) 0.8s forwards;
+}
+
+/* ==========================================================================
+   Progress
+   ========================================================================== */
+
+.progress {
+  margin-top: clamp(2rem, 5.5vh, 3.2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85em;
+  width: min(320px, 60vw);
+  opacity: 0;
+  animation: reveal var(--dur-in) var(--ease-premium) 0.98s forwards;
+}
+
+.progress__label {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(0.54rem, 0.7vw, 0.62rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.progress__track {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: rgba(205, 187, 154, 0.16);
+  overflow: hidden;
+}
+
+.progress__fill {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--champagne), var(--sage), transparent);
+  animation: progress-sweep 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glass-drift {
+  from { transform: translate(-50%, -54%) scale(1) rotate(0deg); }
+  to   { transform: translate(-49.3%, -54.8%) scale(1.02) rotate(0.6deg); }
+}
+
+@keyframes refraction-drift {
+  0%   { transform: translate(0, 0) rotate(-8deg); opacity: 0.65; }
+  100% { transform: translate(16%, 12%) rotate(-3deg); opacity: 1; }
+}
+
+@keyframes light-drift {
+  from { transform: translate(0, 0) rotate(0deg); opacity: 0.85; }
+  to   { transform: translate(-4%, 3%) rotate(5deg); opacity: 1; }
+}
+
+@keyframes shadow-pulse {
+  from { transform: scale(1); opacity: 0.55; }
+  to   { transform: scale(1.06); opacity: 0.8; }
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-1.5%, 1%); }
+  50%  { transform: translate(1%, -1.5%); }
+  75%  { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes progress-sweep {
+  0%   { left: -35%; }
+  100% { left: 100%; }
+}
+
+/* ==========================================================================
+   Pause hook — JS toggles this when the browser tab is hidden
+   ========================================================================== */
+
+.stage.is-paused .bg-glass__vessel,
+.stage.is-paused .bg-glass__refraction,
+.stage.is-paused .bg-light-reflection,
+.stage.is-paused .bg-shadow-form,
+.stage.is-paused .bg-grain,
+.stage.is-paused .progress__fill {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Responsive — tablet
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --frame-inset: 20px;
+  }
+
+  .scale {
+    right: calc(var(--frame-inset) + 22px);
+    gap: 20px;
+  }
+
+  .bg-texture,
+  .bg-grain {
+    opacity: 0.035;
+  }
+}
+
+/* ==========================================================================
+   Responsive — mobile
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  :root {
+    --frame-inset: 12px;
+    --edge-offset: 14px;
+  }
+
+  .bg-shadow-form {
+    display: none;
+  }
+
+  .scale {
+    display: none;
+  }
+
+  .corner-marker--tl { top: -14px; left: -14px; }
+  .corner-marker--br { bottom: -14px; right: -14px; }
+
+  .edge-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .edge-label--tr span:first-child,
+  .edge-label--tr .edge-label__sep {
+    display: none;
+  }
+
+  .brand__sub {
+    letter-spacing: 0.38em;
+    padding-left: 0.38em;
+  }
+}
+
+@media (max-width: 380px) {
+  .edge-label--bl,
+  .edge-label--br {
+    font-size: 0.5rem;
+  }
+}
+
+/* Compact vertical rhythm on short viewports (e.g. landscape phones) */
+@media (max-height: 560px) {
+  .brand { margin-top: 0.6rem; }
+  .status { margin-top: 1rem; }
+  .tagline { margin-top: 0.5em; }
+  .progress { margin-top: 1.4rem; }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .eyebrow, .brand, .status, .tagline, .progress {
+    opacity: 1;
+    transform: none;
+  }
+}
